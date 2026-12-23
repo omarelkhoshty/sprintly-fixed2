@@ -1,0 +1,106 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings · Sprintly</title>
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="loading">
+  <!-- ===== Sidebar (same on every page) ===== -->
+  <div id="sidebar">
+    <a class="brand" href="dashboard.html"><span class="logo"><i></i><i></i><i></i></span>Sprintly</a>
+
+    <!-- Workspace switcher: the list is filled by common.js -->
+    <div id="ws-box">
+      <button id="ws-button" onclick="toggleWorkspaceMenu()">
+        <span id="ws-initial" class="ws-icon">S</span>
+        <span><b id="ws-name">Workspace</b><small>Product team</small></span>
+        <span class="icon i-down"></span>
+      </button>
+      <div id="ws-menu" class="start-hidden"></div>
+    </div>
+
+    <div class="nav">
+      <p>Workspace</p>
+      <a href="dashboard.html"><span class="icon i-grid"></span><span class="manager-only">Overview</span><span class="employee-only">My overview</span></a>
+      <a href="board.html"><span class="icon i-board"></span><span class="manager-only">Project board</span><span class="employee-only">My tasks</span><span class="count" id="task-count"></span></a>
+      <a href="team.html" class="manager-only"><span class="icon i-users"></span>Team</a>
+      <p>Projects</p>
+      <a href="board.html"><span class="dot purple"></span>Website redesign<span class="count">8</span></a>
+      <a href="board.html"><span class="dot blue"></span>Mobile app<span class="count">5</span></a>
+      <a href="board.html"><span class="dot green"></span>Growth experiments<span class="count">3</span></a>
+    </div>
+
+    <a href="settings.html" id="settings-link" class="active"><span class="icon i-settings"></span>Settings</a>
+    <div id="profile">
+      <span id="profile-avatar"></span>
+      <div><b id="profile-name"></b><small id="profile-role"></small></div>
+    </div>
+  </div>
+  <div id="overlay" onclick="toggleSidebar()"></div>
+
+  <div class="main">
+    <!-- ===== Top bar ===== -->
+    <div id="topbar">
+      <button id="menu-button" class="icon-btn" onclick="toggleSidebar()" title="Open menu"><span class="icon i-menu"></span></button>
+      <label class="search">
+        <span class="icon i-search"></span>
+        <input id="search" title="Search tasks" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <button class="icon-btn bell" title="Notifications"><span class="icon i-bell"></span></button>
+      <span id="topbar-avatar"></span>
+    </div>
+
+    <!-- ===== Settings page ===== -->
+    <div class="page narrow">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Account</p>
+          <h1>Settings</h1>
+          <p>Manage your account and get support.</p>
+        </div>
+      </div>
+
+      <div class="panel account">
+        <span id="account-avatar"></span>
+        <div><b id="account-name"></b><small id="account-details"></small></div>
+      </div>
+
+      <button class="panel setting" onclick="toggleHelp()"><b>Help</b><small>Guides and support for using Sprintly</small></button>
+      <div class="panel start-hidden" id="help">
+        <h3>Quick help</h3>
+        <ul>
+          <li>Drag a task card to another column, or use its ••• menu.</li>
+          <li>Employees only see their own tasks; managers see everything.</li>
+          <li>Moving a task to Testing gives it to a tester automatically.</li>
+          <li>Managers add and remove people on the Team page.</li>
+          <li>Need support? Email <a href="mailto:support@sprintly.app">support@sprintly.app</a></li>
+        </ul>
+      </div>
+
+      <button class="panel setting" onclick="togglePasswordForm()"><b>Change password</b><small>Choose a new password for your account</small></button>
+      <form class="panel start-hidden" id="password-form" action="#" onsubmit="changePassword(event)">
+        <div>
+          <label>Current password <input name="currentPassword" type="password" /></label>
+          <label>New password <input name="newPassword" type="password" /></label>
+          <label>Confirm new password <input name="confirmPassword" type="password" /></label>
+          <p class="form-error start-hidden"></p>
+          <button class="btn">Save password</button>
+        </div>
+      </form>
+
+      <button class="panel setting logout" onclick="logout()"><b>Log out</b><small>Sign out of your account on this device</small></button>
+    </div>
+  </div>
+
+  <div id="toast" class="start-hidden"></div>
+
+  <script type="text/javascript" src="js/setup.js"></script>
+  <script type="text/javascript" src="js/common.js"></script>
+  <script type="text/javascript" src="js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · Sprintly</title>
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="login-page">
+  <!-- ===== Sign-in page ===== -->
+  <div class="main">
+    <form id="login-form" action="#" onsubmit="login(event)"><div class="form-body">
+      <a class="brand" href="index.html"><span class="logo"><i></i><i></i><i></i></span>Sprintly</a>
+      <h1>Sign in</h1>
+      <p>Use your username and password to open your workspace.</p>
+      <label>Username <input name="username" /></label>
+      <label>Password <input name="password" type="password" /></label>
+      <p class="form-error start-hidden" id="login-error"></p>
+      <button class="btn">Sign in</button>
+      <small>Demo: manager <b>omar / manager123</b> · employee <b>judy / judy123</b> · tester <b>sara / sara123</b></small>
+      </div>
+    </form>
+  </div>
+  <script type="text/javascript" src="js/setup.js"></script>
+  <script type="text/javascript" src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Render Blueprint: creates the Sprintly API as a free Docker web service, built from this GitHub repo.
+# In Render: New → Blueprint → pick this repository. Render will ask for the Supabase connection string.
+services:
+  - type: web
+    name: sprintly-api
+    runtime: docker
+    plan: free
+    region: frankfurt # same area as the Supabase database (Central EU)
+    dockerfilePath: ./backend/Sprintly.Api/Dockerfile
+    dockerContext: ./backend/Sprintly.Api
+    autoDeploy: true
+    envVars:
+      - key: ConnectionStrings__Supabase
+        sync: false # a secret: you paste it in Render, it's never stored in the repo

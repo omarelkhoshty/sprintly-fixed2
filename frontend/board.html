@@ -1,0 +1,124 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Board · Sprintly</title>
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="loading">
+  <!-- ===== Sidebar (same on every page) ===== -->
+  <div id="sidebar">
+    <a class="brand" href="dashboard.html"><span class="logo"><i></i><i></i><i></i></span>Sprintly</a>
+
+    <!-- Workspace switcher: the list is filled by common.js -->
+    <div id="ws-box">
+      <button id="ws-button" onclick="toggleWorkspaceMenu()">
+        <span id="ws-initial" class="ws-icon">S</span>
+        <span><b id="ws-name">Workspace</b><small>Product team</small></span>
+        <span class="icon i-down"></span>
+      </button>
+      <div id="ws-menu" class="start-hidden"></div>
+    </div>
+
+    <div class="nav">
+      <p>Workspace</p>
+      <a href="dashboard.html"><span class="icon i-grid"></span><span class="manager-only">Overview</span><span class="employee-only">My overview</span></a>
+      <a href="board.html" class="active"><span class="icon i-board"></span><span class="manager-only">Project board</span><span class="employee-only">My tasks</span><span class="count" id="task-count"></span></a>
+      <a href="team.html" class="manager-only"><span class="icon i-users"></span>Team</a>
+      <p>Projects</p>
+      <a href="board.html"><span class="dot purple"></span>Website redesign<span class="count">8</span></a>
+      <a href="board.html"><span class="dot blue"></span>Mobile app<span class="count">5</span></a>
+      <a href="board.html"><span class="dot green"></span>Growth experiments<span class="count">3</span></a>
+    </div>
+
+    <a href="settings.html" id="settings-link"><span class="icon i-settings"></span>Settings</a>
+    <div id="profile">
+      <span id="profile-avatar"></span>
+      <div><b id="profile-name"></b><small id="profile-role"></small></div>
+    </div>
+  </div>
+  <div id="overlay" onclick="toggleSidebar()"></div>
+
+  <div class="main">
+    <!-- ===== Top bar ===== -->
+    <div id="topbar">
+      <button id="menu-button" class="icon-btn" onclick="toggleSidebar()" title="Open menu"><span class="icon i-menu"></span></button>
+      <label class="search">
+        <span class="icon i-search"></span>
+        <input id="search" title="Search tasks" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <button class="icon-btn bell" title="Notifications"><span class="icon i-bell"></span></button>
+      <span id="topbar-avatar"></span>
+    </div>
+
+    <!-- ===== Board page ===== -->
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow"><span class="ws-label"></span> / Current sprint</p>
+          <h1><span class="manager-only">Project board</span><span class="employee-only">My assigned tasks</span></h1>
+          <p>Drag a card to another column to change its stage.</p>
+        </div>
+        <button class="btn manager-only" onclick="openTaskModal()"><span class="icon i-plus"></span>Create task</button>
+      </div>
+
+      <!-- Filters (the search box is in the top bar) -->
+      <div id="toolbar">
+        <select id="priority-filter" title="Priority">
+          <option>All priorities</option><option>High</option><option>Medium</option><option>Low</option>
+        </select>
+        <select id="label-filter" title="Label"><option>All labels</option></select>
+        <button type="button" class="btn light" onclick="showXmlReport()">XML report</button>
+        <span id="results"></span>
+      </div>
+
+      <!-- The five columns are drawn here by board.js -->
+      <div id="kanban"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="start-hidden"></div>
+
+  <!-- ===== Create task dialog (managers) ===== -->
+  <div class="modal-bg start-hidden" id="task-modal">
+    <form class="modal" action="#" onsubmit="createTask(event)"><div class="form-body">
+      <h2>Create a new task</h2>
+      <label>Task title <input name="title" /></label>
+      <label>Description <textarea name="description" rows="3" cols="40"></textarea></label>
+      <div class="row">
+        <label>Assignee <select name="assigneeId" id="task-assignee"><option></option></select></label>
+        <label>Priority
+          <select name="priority"><option>Medium</option><option>High</option><option>Low</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Label <select name="label" id="task-label"><option></option></select></label>
+        <label>Due date <input name="dueDate" type="text" class="date-field" /></label>
+      </div>
+      <p class="form-error start-hidden"></p>
+      <div class="actions">
+        <button type="button" class="btn light" onclick="closeModal('task-modal')">Cancel</button>
+        <button class="btn">Create task</button>
+      </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===== Task report, loaded as XML ===== -->
+  <div class="modal-bg start-hidden" id="xml-modal">
+    <div class="modal">
+      <h2>Task report (XML)</h2>
+      <ul id="xml-list" class="list xml-list"><li></li></ul>
+      <button type="button" class="btn light" onclick="document.getElementById('xml-modal').hidden = true">Close</button>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="js/setup.js"></script>
+  <script type="text/javascript" src="js/common.js"></script>
+  <script type="text/javascript" src="js/board.js"></script>
+</body>
+</html>

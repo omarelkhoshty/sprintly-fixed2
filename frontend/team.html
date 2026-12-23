@@ -1,0 +1,110 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team · Sprintly</title>
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="loading">
+  <!-- ===== Sidebar (same on every page) ===== -->
+  <div id="sidebar">
+    <a class="brand" href="dashboard.html"><span class="logo"><i></i><i></i><i></i></span>Sprintly</a>
+
+    <!-- Workspace switcher: the list is filled by common.js -->
+    <div id="ws-box">
+      <button id="ws-button" onclick="toggleWorkspaceMenu()">
+        <span id="ws-initial" class="ws-icon">S</span>
+        <span><b id="ws-name">Workspace</b><small>Product team</small></span>
+        <span class="icon i-down"></span>
+      </button>
+      <div id="ws-menu" class="start-hidden"></div>
+    </div>
+
+    <div class="nav">
+      <p>Workspace</p>
+      <a href="dashboard.html"><span class="icon i-grid"></span><span class="manager-only">Overview</span><span class="employee-only">My overview</span></a>
+      <a href="board.html"><span class="icon i-board"></span><span class="manager-only">Project board</span><span class="employee-only">My tasks</span><span class="count" id="task-count"></span></a>
+      <a href="team.html" class="manager-only active"><span class="icon i-users"></span>Team</a>
+      <p>Projects</p>
+      <a href="board.html"><span class="dot purple"></span>Website redesign<span class="count">8</span></a>
+      <a href="board.html"><span class="dot blue"></span>Mobile app<span class="count">5</span></a>
+      <a href="board.html"><span class="dot green"></span>Growth experiments<span class="count">3</span></a>
+    </div>
+
+    <a href="settings.html" id="settings-link"><span class="icon i-settings"></span>Settings</a>
+    <div id="profile">
+      <span id="profile-avatar"></span>
+      <div><b id="profile-name"></b><small id="profile-role"></small></div>
+    </div>
+  </div>
+  <div id="overlay" onclick="toggleSidebar()"></div>
+
+  <div class="main">
+    <!-- ===== Top bar ===== -->
+    <div id="topbar">
+      <button id="menu-button" class="icon-btn" onclick="toggleSidebar()" title="Open menu"><span class="icon i-menu"></span></button>
+      <label class="search">
+        <span class="icon i-search"></span>
+        <input id="search" title="Search tasks" />
+        <kbd>Ctrl K</kbd>
+      </label>
+      <button class="icon-btn bell" title="Notifications"><span class="icon i-bell"></span></button>
+      <span id="topbar-avatar"></span>
+    </div>
+
+    <!-- ===== Team page (managers) ===== -->
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">People &amp; capacity</p>
+          <h1>Team overview</h1>
+          <p>Balance assignments and spot overloaded teammates early.</p>
+        </div>
+        <button class="btn" onclick="openModal('member-modal')"><span class="icon i-plus"></span>Add member</button>
+      </div>
+
+      <div id="summary">
+        <div>Team size <b id="team-size">0</b></div>
+        <div>Active work <b id="team-active">0</b></div>
+        <div>Completion <b id="team-done">0%</b></div>
+      </div>
+
+      <!-- One card per member, drawn by team.js -->
+      <div id="team-grid"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="start-hidden"></div>
+
+  <!-- ===== Add member dialog ===== -->
+  <div class="modal-bg start-hidden" id="member-modal">
+    <form class="modal" action="#" onsubmit="addMember(event)"><div class="form-body">
+      <h2>Add team member</h2>
+      <label>Full name <input name="name" /></label>
+      <div class="row">
+        <label>Username <input name="username" /></label>
+        <label>Password <input name="password" type="password" /></label>
+      </div>
+      <div class="row">
+        <label>Account type
+          <select name="accountRole"><option value="employee">Employee</option><option value="manager">Product manager</option></select>
+        </label>
+        <label>Department <select name="department" id="department"><option></option></select></label>
+      </div>
+      <p class="form-error start-hidden"></p>
+      <div class="actions">
+        <button type="button" class="btn light" onclick="closeModal('member-modal')">Cancel</button>
+        <button class="btn">Add member</button>
+      </div>
+      </div>
+    </form>
+  </div>
+
+  <script type="text/javascript" src="js/setup.js"></script>
+  <script type="text/javascript" src="js/common.js"></script>
+  <script type="text/javascript" src="js/team.js"></script>
+</body>
+</html>

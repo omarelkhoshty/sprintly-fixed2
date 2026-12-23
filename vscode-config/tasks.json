@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/backend/Sprintly.Api/Sprintly.Api.csproj"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "run Sprintly",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["watch", "run", "--project", "${workspaceFolder}/backend/Sprintly.Api/Sprintly.Api.csproj"],
+      "options": { "cwd": "${workspaceFolder}/backend/Sprintly.Api" },
+      "isBackground": true,
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}
